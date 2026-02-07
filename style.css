@@ -1,0 +1,531 @@
+/* ===================================
+   RESET & BASE STYLES
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --cream-bg: #F5F1E8;
+    --black-text: #1A1A1A;
+    --tan-accent: #B8956A;
+    --beige-card: #E8DCC8;
+    --cream-card: #F0E6D6;
+    --green-card: #C8D4B8;
+    --blue-card: #B8C8D8;
+
+    /* Typography */
+    --font-main: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--cream-bg);
+    color: var(--black-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+.hero-section {
+    min-height: 100vh;
+    padding: 60px 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Portfolio Header */
+.portfolio-header {
+    position: relative;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.portfolio-title {
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900;
+    color: var(--black-text);
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+
+    /* Playful, hand-drawn style */
+    font-style: italic;
+    transform: rotate(-2deg);
+    animation: floatTitle 3s ease-in-out infinite;
+}
+
+/* Individual letter styling for playful effect */
+.portfolio-title::before {
+    content: 'KAMONA';
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: transparent;
+    -webkit-text-stroke: 3px var(--black-text);
+    z-index: -1;
+    transform: translate(-3px, -3px);
+}
+
+@keyframes floatTitle {
+
+    0%,
+    100% {
+        transform: rotate(-2deg) translateY(0px);
+    }
+
+    50% {
+        transform: rotate(-2deg) translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: rotate(8deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(8deg) scale(1.05);
+    }
+}
+
+/* Name Tag */
+.name-tag {
+    margin-bottom: 50px;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.name {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--tan-accent);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+/* Character Illustration Container */
+.character-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-illustration {
+    width: 100%;
+    height: 500px;
+    background: linear-gradient(135deg, var(--cream-card) 0%, var(--beige-card) 100%);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.character-illustration:hover {
+    transform: translateY(-10px);
+}
+
+/* Character Image */
+.character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+}
+
+/* Overlay effect */
+.character-illustration::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ===================================
+   INTRODUCTION SECTION
+   =================================== */
+.intro-section {
+    padding: 80px 20px;
+    background-color: var(--cream-bg);
+}
+
+/* Download CV Button in Intro */
+.intro-section .download-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    background-color: var(--tan-accent);
+    color: var(--cream-bg);
+    text-decoration: none;
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(184, 149, 106, 0.3);
+    letter-spacing: 0.02em;
+    margin-top: 30px;
+}
+
+.intro-section .download-cv-btn:hover {
+    background-color: var(--black-text);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 26, 26, 0.4);
+}
+
+.intro-section .download-cv-btn i {
+    font-size: 1.1em;
+    transition: transform 0.3s ease;
+}
+
+.intro-section .download-cv-btn:hover i {
+    transform: translateY(2px);
+}
+
+.intro-section .download-cv-btn:active {
+    transform: translateY(0);
+}
+
+.intro-heading {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--black-text);
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.intro-text {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.8;
+    color: var(--black-text);
+    max-width: 900px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* ===================================
+   EXPERIENCE & SOCIALS COMBINED SECTION
+   =================================== */
+.experience-socials-section {
+    padding: 80px 20px;
+    background-color: var(--cream-bg);
+}
+
+.experience-socials-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+}
+
+.experience-column,
+.socials-column {
+    min-width: 0;
+}
+
+.socials-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* ===================================
+   EDUCATION SECTION
+   =================================== */
+.education-column {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.education-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.education-item {
+    padding: 0;
+    transition: transform 0.3s ease;
+}
+
+.education-item:hover {
+    transform: translateY(-5px);
+}
+
+.education-degree {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    font-weight: 700;
+    color: var(--black-text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.education-institution {
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-weight: 500;
+    color: var(--black-text);
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.education-date {
+    font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+    color: var(--black-text);
+    opacity: 0.7;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* ===================================
+   EXPERIENCE SECTION
+   =================================== */
+.experience-section {
+    padding: 80px 20px;
+    background-color: var(--cream-bg);
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--black-text);
+    margin-bottom: 40px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.experience-item {
+    background-color: transparent;
+    padding: 0;
+    transition: transform 0.3s ease;
+}
+
+.experience-item:hover {
+    transform: translateY(-5px);
+}
+
+.experience-title {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 700;
+    color: var(--black-text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.experience-role {
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    font-weight: 500;
+    color: var(--black-text);
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.experience-date {
+    font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+    font-weight: 400;
+    color: var(--black-text);
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+/* ===================================
+   SOCIALS SECTION
+   =================================== */
+.socials-section {
+    padding: 80px 20px;
+    background-color: var(--cream-bg);
+}
+
+.socials-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--black-text);
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    font-weight: 500;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateX(5px);
+}
+
+.social-link i {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover i {
+    transform: scale(1.1);
+}
+
+/* Brand Colors for Social Icons */
+.fa-facebook {
+    color: #1877F2;
+    background-color: rgba(24, 119, 242, 0.1);
+}
+
+.fa-instagram {
+    color: #E4405F;
+    background-color: rgba(228, 64, 95, 0.1);
+}
+
+.fa-linkedin {
+    color: #0A66C2;
+    background-color: rgba(10, 102, 194, 0.1);
+}
+
+.fa-github {
+    color: #333;
+    background-color: rgba(51, 51, 51, 0.1);
+}
+
+/* ===================================
+   FOOTER SECTION
+   =================================== */
+.footer-section {
+    padding: 40px 20px;
+    background-color: var(--cream-bg);
+    border-top: 1px solid rgba(26, 26, 26, 0.1);
+    margin-top: 40px;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.copyright {
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    color: var(--black-text);
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.developer-credit {
+    font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+    color: var(--black-text);
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+.developer-link {
+    color: var(--tan-accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.developer-link:hover {
+    color: var(--black-text);
+    text-decoration: underline;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+    .experience-socials-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-section {
+        padding: 40px 20px;
+    }
+
+    .portfolio-header {
+        margin-bottom: 30px;
+    }
+
+    .year {
+        right: -20px;
+        top: -10px;
+    }
+
+    .name-tag {
+        padding-left: 10px;
+        margin-bottom: 40px;
+    }
+
+    .character-illustration {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-title::before {
+        -webkit-text-stroke: 2px var(--black-text);
+    }
+
+    .character-illustration {
+        height: 350px;
+    }
+}
+
+/* ===================================
+   ANIMATION UTILITIES
+   =================================== */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
