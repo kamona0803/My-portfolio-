@@ -9,6 +9,35 @@ document.addEventListener('DOMContentLoaded', function () {
     // Add smooth scroll behavior
     document.documentElement.style.scrollBehavior = 'smooth';
 
+    // Hamburger Menu Toggle
+    const menuBtn = document.querySelector('.menu-btn');
+    const navOverlay = document.querySelector('.nav-overlay');
+    let menuOpen = false;
+
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            if (!menuOpen) {
+                menuBtn.classList.add('open');
+                navOverlay.classList.add('open');
+                menuOpen = true;
+            } else {
+                menuBtn.classList.remove('open');
+                navOverlay.classList.remove('open');
+                menuOpen = false;
+            }
+        });
+    }
+
+    // Close menu when clicking a link
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            menuBtn.classList.remove('open');
+            navOverlay.classList.remove('open');
+            menuOpen = false;
+        });
+    });
+
     // Scroll Reveal Animation
     const observerOptions = {
         threshold: 0.1,
